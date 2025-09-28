@@ -1,0 +1,153 @@
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+/* === Promo Banners === */
+.promo-section {
+  margin: 2rem 0;
+}
+.promo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.promo-banner {
+  flex: 1 1 48%;
+}
+.promo-banner img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* === Deals Section === */
+.deals-section {
+  padding: 2rem 0;
+  position: relative; /* for button positioning */
+  overflow: hidden;
+}
+.deals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.deals-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.see-more {
+  font-size: 0.95rem;
+  color: #007bff;
+  text-decoration: none;
+}
+.see-more:hover {
+  text-decoration: underline;
+}
+
+/* Product Grid */
+.deals-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 1rem; /* Reduced from 1.5rem */
+  padding-bottom: 0.5rem; /* Add some space for scroll */
+}
+.deals-grid::-webkit-scrollbar {
+  display: none;
+}
+.product-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.75rem; /* Reduced from 1rem */
+  background-color: #fff;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s ease;
+  flex: 0 0 auto;
+  width: 150px; /* Reduced from 200px */
+}
+.product-card:hover {
+  transform: translateY(-4px);
+}
+.product-card img {
+  width: 100%;
+  max-height: 120px; /* Reduced from 160px */
+  object-fit: contain;
+  margin-bottom: 0.5rem; /* Reduced from 0.75rem */
+}
+.product-card h4 {
+  font-size: 0.9rem; /* Reduced from 1rem */
+  font-weight: 600;
+  margin: 0.3rem 0; /* Reduced from 0.5rem */
+}
+.product-card p {
+  font-size: 0.85rem; /* Reduced from 0.95rem */
+  color: #333;
+}
+.product-card del {
+  color: #888;
+  margin-right: 0.25rem;
+}
+.product-card strong {
+  color: #e53935;
+  font-weight: bold;
+}
+
+/* Sale Badge */
+.sale-badge {
+  position: absolute;
+  top: 8px; /* Reduced from 10px */
+  left: 8px; /* Reduced from 10px */
+  background-color: #ff5252;
+  color: #fff;
+  padding: 2px 6px; /* Reduced from 3px 8px */
+  font-size: 0.7rem; /* Reduced from 0.75rem */
+  font-weight: 600;
+  border-radius: 4px;
+}
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #007bff;
+  color: white;
+  border: none;
+  font-size: 1.2rem; /* Reduced from 1.5rem */
+  padding: 0.4rem 0.6rem; /* Reduced from 0.5rem 0.75rem */
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0.8;
+}
+.scroll-btn.left {
+  left: 5px; /* Reduced from 10px */
+}
+.scroll-btn.right {
+  right: 5px; /* Reduced from 10px */
+}
+.scroll-btn:hover {
+  opacity: 1;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .product-card {
+    width: 110px; /* Even smaller for mobile */
+    padding: 0.5rem;
+  }
+  .product-card img {
+    max-height: 90px;
+  }
+  .product-card h4 {
+    font-size: 0.8rem;
+  }
+  .product-card p {
+    font-size: 0.75rem;
+  }
+  .sale-badge {
+    font-size: 0.6rem;
+    padding: 1px 4px;
+  }
+}

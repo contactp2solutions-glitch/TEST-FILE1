@@ -1,0 +1,411 @@
+/* ========== SPACE-THEMED NAVBAR ========== */
+:root {
+  --nav-bg: rgba(10, 10, 30, 0.8);
+  --nav-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  --nav-text: #ffffff;
+  --nav-accent: #3a86ff;
+  --nav-hover: rgba(58, 134, 255, 0.2);
+  --cart-badge: #ff006e;
+  --star-color: rgba(255, 255, 255, 0.8);
+  --main-bg: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  --header-bg: rgba(15, 12, 41, 0.9);
+}
+
+/* ---------- Main Navbar Container ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 2rem;
+  background-color: var(--nav-bg);
+  box-shadow: var(--nav-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 80px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  background: var(--main-bg);
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: nebulaPulse 20s infinite alternate;
+}
+
+/* Space background elements */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(58, 134, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 0, 110, 0.15) 0%, transparent 40%);
+  z-index: -1;
+}
+
+/* Create stars */
+.navbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(1px 1px at 20% 30%, var(--star-color) 1px, transparent 1px),
+    radial-gradient(1px 1px at 80% 70%, var(--star-color) 1px, transparent 1px),
+    radial-gradient(1px 1px at 40% 50%, var(--star-color) 1px, transparent 1px),
+    radial-gradient(1px 1px at 60% 20%, var(--star-color) 1px, transparent 1px);
+  background-size: 200px 200px;
+  z-index: -1;
+  animation: twinkle 8s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
+
+@keyframes nebulaPulse {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- Logo Styles ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--nav-text);
+  transition: all 0.3s ease;
+  text-shadow: 0 0 10px rgba(58, 134, 255, 0.5);
+  z-index: 1;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 15px rgba(58, 134, 255, 0.8);
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+  filter: drop-shadow(0 0 5px rgba(58, 134, 255, 0.5));
+}
+
+.logo span {
+  white-space: nowrap;
+}
+
+/* ---------- Navigation Links ---------- */
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  color: var(--nav-text);
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--nav-accent);
+  box-shadow: 0 0 10px var(--nav-accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--nav-accent);
+  text-shadow: 0 0 8px rgba(58, 134, 255, 0.5);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ---------- Right Side Icons ---------- */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  z-index: 1;
+}
+
+/* Search Bar */
+.search-cart {
+  position: relative;
+}
+
+.search-cart input[type="search"] {
+  padding: 0.6rem 1.2rem 0.6rem 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  width: 220px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>') no-repeat 15px center;
+  color: white;
+}
+
+.search-cart input[type="search"]:focus {
+  outline: none;
+  border-color: var(--nav-accent);
+  box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.3);
+  width: 240px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.search-btn {
+  display: none;
+}
+
+/* Cart Icon with Badge */
+.cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: var(--cart-badge);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 0.15rem 0.35rem;
+  border-radius: 999px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 2px solid var(--nav-bg);
+  box-shadow: 0 0 5px var(--cart-badge);
+}
+
+.cart-icon:hover {
+  background: var(--nav-hover);
+  transform: scale(1.1);
+  color: var(--nav-accent);
+}
+
+/* User Icon */
+.user-icon {
+  font-size: 1.4rem;
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.user-icon:hover {
+  background: var(--nav-hover);
+  transform: scale(1.1);
+  color: var(--nav-accent);
+}
+
+/* ---------- Hamburger Menu ---------- */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 1001;
+}
+
+.hamburger-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--nav-text);
+  margin: 5px 0;
+  transition: all 0.3s ease;
+}
+
+/* Active state for hamburger */
+.hamburger.active .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Mobile Styles ---------- */
+@media (max-width: 992px) {
+  .hamburger {
+    display: block;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 30, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.3s ease;
+  }
+  
+  .nav-links.active {
+    max-height: 500px;
+    padding: 1rem 0;
+  }
+  
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    color: white;
+  }
+  
+  .nav-links a:hover {
+    background: rgba(58, 134, 255, 0.2);
+  }
+  
+  .nav-links a::after {
+    display: none;
+  }
+  
+  .search-cart {
+    display: none;
+  }
+  
+  .nav-icons .user-icon {
+    display: flex;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+    height: 70px;
+  }
+  
+  .nav-links {
+    top: 70px;
+  }
+  
+  .logo {
+    font-size: 1.2rem;
+    gap: 0.5rem;
+  }
+  
+  .logo img {
+    height: 30px;
+  }
+}
+
+/* ---------- Dark Mode Adjustments ---------- */
+.dark-mode .navbar {
+  --nav-bg: rgba(5, 5, 15, 0.9);
+  --nav-text: #e0e0e0;
+  --nav-accent: #3a86ff;
+  --star-color: rgba(255, 255, 255, 0.6);
+}
+
+.dark-mode .navbar::before {
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(58, 134, 255, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 0, 110, 0.1) 0%, transparent 40%);
+}
+
+/* Consistent background for all devices */
+.categories,
+.news-section,
+.about-section {
+  background: var(--main-bg);
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Ensure content is visible on the background */
+.section-header h2,
+.section-header .section-subtitle,
+.about-text h2,
+.about-text p,
+.about-features li,
+.news-content h3,
+.news-content p {
+  color: white;
+}
+
+/* Remove any responsive background overrides */
+@media (max-width: 768px) {
+  .navbar,
+  .categories,
+  .news-section,
+  .about-section {
+    background: var(--main-bg) !important;
+    background-attachment: fixed !important;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

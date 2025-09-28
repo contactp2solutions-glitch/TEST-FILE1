@@ -1,0 +1,187 @@
+/* ===== Modern Tech Store Styling ===== */
+/* Main Container Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: 
+        linear-gradient(135deg, rgba(15, 32, 65, 0.95) 0%, rgba(8, 18, 41, 0.95) 100%),
+        url('photos/tech-bg-pattern.jpg') center/cover no-repeat fixed;
+    color: #8bc5ff;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 16px;
+    background-color: rgb(255, 255, 255);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Options Heading */
+.options-container h2 {
+    text-align: center;
+    color: #1a2b4a;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Options Grid Layout */
+.options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Option Cards */
+.option-card {
+    padding: 2rem;
+    border-radius: 80px;
+    background: rgb(255, 255, 255);
+    box-shadow: 0 6px 15px rgba(15, 32, 65, 0.1);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(15, 32, 65, 0.1);
+}
+
+.option-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(15, 32, 65, 0.15);
+}
+
+.option-card img {
+    width: 150px;
+    height: 180px;
+    margin-bottom: 1.5rem;
+    border-radius: 60;
+    filter: drop-shadow(0 4px 6px rgba(15, 32, 65, 0.1));
+}
+
+.option-card h3 {
+    color: #1a2b4a;
+    margin-bottom: 0.75rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.option-card p {
+    color: #5a6a7d;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Content Display Area */
+.content-display {
+    min-height: 400px;
+    padding: 2rem;
+}
+
+/* Active Option Style */
+.option-card.active {
+    border: 1px solid #2a5a8a;
+    background-color: #f5f9ff;
+    box-shadow: 0 8px 20px rgba(42, 90, 138, 0.2);
+}
+
+/* Device List Grid */
+.device-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Device Card Styling */
+.device-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(15, 32, 65, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(15, 32, 65, 0.1);
+}
+
+.device-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(15, 32, 65, 0.15);
+    border-color: #2a5a8a;
+}
+
+.device-card h4 {
+    margin: 0 0 0.75rem 0;
+    color: #1a2b4a;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.device-card .price {
+    font-weight: 700;
+    color: #d64541;
+    font-size: 1.3rem;
+    margin: 0.5rem 0;
+}
+
+.device-card .specs {
+    color: #5a6a7d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0.5rem 0;
+}
+
+/* Advertisement Styling */
+.ad-container {
+    margin: 2rem 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ad-label {
+    background: #b2cbf0;
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .options {
+        grid-template-columns: 1fr;
+    }
+    
+    .device-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation Enhancements */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-display {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.option-card {
+    animation: fadeIn 0.4s ease-out;
+    animation-fill-mode: both;
+}
+
+.option-card:nth-child(1) { animation-delay: 0.1s; }
+.option-card:nth-child(2) { animation-delay: 0.2s; }

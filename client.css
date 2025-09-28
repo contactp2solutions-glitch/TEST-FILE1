@@ -1,0 +1,67 @@
+/* ===== Clients Section ===== */
+.clients {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background-color: var(--secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.clients::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.client-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: 2rem;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.client-logos img {
+    filter: grayscale(100%) contrast(0.6);
+    opacity: 0.8;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    height: clamp(40px, 5vw, 80px);
+    width: auto;
+    object-fit: contain;
+    padding: 0.5rem;
+    will-change: transform, filter, opacity;
+}
+
+.client-logos img:hover {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Animation for subtle floating effect */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.client-logos img:hover {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .client-logos {
+        gap: 1.25rem;
+    }
+    
+    .client-logos img {
+        height: 50px;
+        padding: 0.25rem;
+    }
+}
